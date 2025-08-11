@@ -1,0 +1,77 @@
+﻿                                                            Задание 1
+
+                            Создайте класс Home­Theater­Facade, который упрощает управление домашним кинотеатром:
+
+Классы подсистем:
+Projector с методами TurnOn() и TurnOff().
+SoundSystem с методами SetVolume(int volume) и Mute().
+StreamingService с методами PlayMovie(string title) и StopMovie().
+Фасад:
+Создайте методы StartMovie(string title) (включает проектор, настраивает звук, запускает фильм) и StopMovie() (останавливает фильм, выключает проектор и звук).
+Пример использования:
+
+HomeTheaterFacade theater = new HomeTheaterFacade(
+    new Projector(),
+    new SoundSystem(),
+    new StreamingService()
+);
+
+theater.StartMovie("Inception");
+// Projector is ON
+// Volume set to 50
+// Playing movie: Inception
+
+theater.StopMovie();
+// Stopping movie: Inception
+// Projector is OFF
+// Sound is muted
+
+
+                                                            Задание 2
+
+                               Создайте систему, которая уведомляет подписчиков об изменении статуса доставки заказа.
+
+Классы:
+
+DeliveryOrder — объект, за которым наблюдают.
+Методы: AddObserver(IDeliveryObserver observer), RemoveObserver(IDeliveryObserver observer), NotifyObservers().
+Свойство: Status (например, "Processed", "Shipped", "Delivered"). При изменении вызывается NotifyObservers().
+IDeliveryObserver — интерфейс для наблюдателей.
+Метод: Update(string status).
+Customer — конкретный наблюдатель, реализующий IDeliveryObserver.
+Пример использования:
+
+DeliveryOrder order = new DeliveryOrder("Order №4578");
+
+Customer customer1 = new Customer("John");
+Customer customer2 = new Customer("Emma");
+
+order.AddObserver(customer1);
+order.AddObserver(customer2);
+
+order.Status = "Shipped";
+// John notified: Order №4578 is now Shipped
+// Emma notified: Order №4578 is now Shipped
+
+
+                                                        Задание 3
+                              Создайте систему, которая позволяет форматировать текст с использованием различных стратегий.
+
+Классы:
+
+Интерфейс ITextFormatterс методом Format(string text).
+Конкретные стратегии:
+UpperCaseFormatter — переводит текст в верхний регистр.
+LowerCaseFormatter — переводит текст в нижний регистр.
+TitleCaseFormatter — преобразует текст в заглавный регистр (каждое слово с заглавной буквы).
+Класс TextEditor, который принимает стратегию форматирования и использует её для обработки текста.
+Пример использования:
+
+ITextFormatter upperCase = new UpperCaseFormatter();
+ITextFormatter titleCase = new TitleCaseFormatter();
+
+TextEditor editor = new TextEditor(upperCase);
+Console.WriteLine(editor.FormatText("hello world")); // HELLO WORLD
+
+editor.SetFormatter(titleCase);
+Console.WriteLine(editor.FormatText("hello world")); // Hello World
